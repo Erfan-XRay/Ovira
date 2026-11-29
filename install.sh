@@ -1277,6 +1277,13 @@ panel_info_load() {
 }
 panel_port() { panel_cmd info 2>/dev/null | sed -n 's|^panel: *[a-z]*://[^/]*:\([0-9]*\)\(/.*\)\{0,1\}$|\1|p' | head -1; }
 
+# The panel's own node needs only network tools here. VPN cores (OpenVPN,
+# OpenConnect, IPsec) are installed from the panel when an inbound needs them.
+ensure_node_tools() {
+  command -v iptables >/dev/null && return 0
+  run "Installing network tools ($OS_NAME)" pkg_install iptables || die "Could not install network tools."
+}
+
 # ----------------------------------------------------------------- unit files
 
 write_panel_units() {
@@ -1479,6 +1486,7 @@ ready_card_panel() { # ready_card_panel URL PASSWORD
   ui_kv "Username" "$ADMIN_USER" "$BOLD"
   if [[ "$OPENVPN_HERE" == 1 ]]; then
     ui_kv "Node" "this server is a node of this panel (add inbounds under Inbounds)"
+    ui_kv "Cores" "OpenVPN, OpenConnect and IPsec are installed when an inbound needs them" "$DIM"
   else
     ui_kv "Panel only" "connect nodes under Nodes" "$DIM"
   fi
@@ -1559,12 +1567,12 @@ do_install_panel() {
   if (( wipe )); then
     echo; remove_aux_units panel 1; backup_leftover "$SLUG" "$CONFDIR" "$DATA"
   fi
-  if [[ $mode != keep && "$OPENVPN_HERE" == 1 ]]; then ensure_openvpn; fi
+  if [[ $mode != keep && "$OPENVPN_HERE" == 1 ]]; then ensure_node_tools; fi
   place_binary
   ok "Installed $("$BIN" version)"
   if [[ $mode == keep ]]; then
     OPENVPN_HERE=0; local_on && OPENVPN_HERE=1
-    [[ "$OPENVPN_HERE" == 1 ]] && ensure_openvpn
+    [[ "$OPENVPN_HERE" == 1 ]] && ensure_node_tools
   fi
   [[ "$OPENVPN_HERE" == 1 ]] && enable_forwarding
   write_panel_units
@@ -1895,7 +1903,7 @@ cmd_openvpn() {
     enable)
       ui_header
       detect_os
-      ensure_openvpn
+      ensure_node_tools
       enable_forwarding
       write_panel_units
       OVIRA_MANAGE=1 panel_cmd openvpn enable
