@@ -1140,7 +1140,10 @@ ensure_openvpn() {
 
 ensure_ocserv() {
   if ! command -v ocserv >/dev/null; then
-    run "Installing the OpenConnect server, ocserv ($OS_NAME)" pkg_install ocserv || die "Could not install ocserv. Your distribution may not offer it."
+    # Without recommends: ocserv recommends dnsmasq, which would start and take port 53 on every address (Smart DNS needs it).
+    local opt=""; [[ "$OS_FAMILY" == debian ]] && opt="--no-install-recommends"
+    # shellcheck disable=SC2086
+    run "Installing the OpenConnect server, ocserv ($OS_NAME)" pkg_install $opt ocserv || die "Could not install ocserv. Your distribution may not offer it."
   fi
   local ver; ver=$(ocserv --version 2>&1 | grep -oE '[0-9]+\.[0-9]+(\.[0-9]+)?' | head -1)
   ok "ocserv ${ver:-?}"
