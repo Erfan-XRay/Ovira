@@ -808,13 +808,127 @@ detect_state() {
 latest_tag() { # newest release tag for the chosen channel, empty when unknown
   local t="" to=${LATEST_TIMEOUT:-15}
   if [[ $BETA -eq 1 ]]; then
-    t=$(curl -fsSL --max-time "$to" "https://api.github.com/repos/$REPO/releases?per_page=10" 2>/dev/null | grep -m1 '"tag_name"' | cut -d'"' -f4 || true)
+    # the highest version among the latest releases, not merely the last one published
+    local -a tags=()
+    mapfile -t tags < <(curl -fsSL --max-time "$to" "https://api.github.com/repos/$REPO/releases?per_page=10" 2>/dev/null | grep '"tag_name"' | cut -d'"' -f4 || true)
+    t=$(ver_max "${tags[@]}")
     [[ -n "$t" ]] || t=$(curl -fsSL --max-time "$to" "$MIRROR?channel=beta" 2>/dev/null | grep -o '"tag":"[^"]*"' | head -1 | cut -d'"' -f4 || true)
   else
     t=$(curl -fsSIL --max-time "$to" -o /dev/null -w '%{url_effective}' "https://github.com/$REPO/releases/latest" 2>/dev/null | sed -n 's|.*/tag/||p' || true)
     [[ -n "$t" ]] || t=$(curl -fsSL --max-time "$to" "$MIRROR?channel=stable" 2>/dev/null | grep -o '"tag":"[^"]*"' | head -1 | cut -d'"' -f4 || true)
   fi
   printf '%s' "$t"
+}
+
+# ver_valid V: a release version such as 2.3.0, v2.3.0-beta.1 (the rules of the
+# panel's own updater: three numbers, optional pre-release, no leading zeros).
+ver_valid() {
+  local v=${1#v} pre id
+  [[ $v =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$ ]] || return 1
+  [[ $v == *-* ]] || return 0
+  pre=${v#*-}
+  while IFS= read -r id; do
+    [[ $id =~ ^0[0-9]+$ ]] && return 1
+  done < <(printf '%s\n' "${pre//./$'\n'}")
+  return 0
+}
+
+# ver_numcmp A B: -1, 0 or 1 for two non-negative whole numbers of any length.
+ver_numcmp() {
+  if (( ${#1} < ${#2} )); then echo -1
+  elif (( ${#1} > ${#2} )); then echo 1
+  elif [[ $1 == "$2" ]]; then echo 0
+  elif [[ $1 < $2 ]]; then echo -1
+  else echo 1; fi
+}
+
+# ver_cmp A B: prints -1, 0 or 1 when A is older than, the same as or newer than
+# B. A pre-release is older than its release: 2.3.0-beta.1 < 2.3.0-beta.2 <
+# 2.3.0-beta.10 < 2.3.0. Returns 1 (and prints nothing) for a version it cannot read.
+ver_cmp() {
+  local LC_ALL=C a=${1#v} b=${2#v} ap="" bp="" c i
+  ver_valid "$a" && ver_valid "$b" || return 1
+  [[ $a == *-* ]] && { ap=${a#*-}; a=${a%%-*}; }
+  [[ $b == *-* ]] && { bp=${b#*-}; b=${b%%-*}; }
+  local -a x y
+  IFS=. read -ra x <<<"$a"; IFS=. read -ra y <<<"$b"
+  for i in 0 1 2; do
+    c=$(ver_numcmp "${x[i]}" "${y[i]}")
+    [[ $c != 0 ]] && { echo "$c"; return 0; }
+  done
+  if [[ $ap == "$bp" ]]; then echo 0; return 0; fi
+  if [[ -z $ap ]]; then echo 1; return 0; fi
+  if [[ -z $bp ]]; then echo -1; return 0; fi
+  IFS=. read -ra x <<<"$ap"; IFS=. read -ra y <<<"$bp"
+  for ((i = 0; i < ${#x[@]} && i < ${#y[@]}; i++)); do
+    [[ ${x[i]} == "${y[i]}" ]] && continue
+    if [[ ${x[i]} =~ ^[0-9]+$ && ${y[i]} =~ ^[0-9]+$ ]]; then ver_numcmp "${x[i]}" "${y[i]}"; return 0; fi
+    if [[ ${x[i]} =~ ^[0-9]+$ ]]; then echo -1; return 0; fi   # numbers sort before names
+    if [[ ${y[i]} =~ ^[0-9]+$ ]]; then echo 1; return 0; fi
+    if [[ ${x[i]} < ${y[i]} ]]; then echo -1; else echo 1; fi
+    return 0
+  done
+  if (( ${#x[@]} < ${#y[@]} )); then echo -1; else echo 1; fi
+}
+
+# ver_verdict INSTALLED OFFERED: "newer" only when OFFERED is a newer release
+# than INSTALLED; otherwise "same", "older" or "unknown" (a version it cannot
+# read). Nothing but "newer" is ever offered or installed on its own.
+ver_verdict() {
+  local c
+  c=$(ver_cmp "$2" "$1") || { echo unknown; return 0; }
+  case "$c" in 1) echo newer ;; 0) echo same ;; *) echo older ;; esac
+}
+
+# ver_max TAG...: the newest of the readable versions, empty when none is.
+ver_max() {
+  local best="" t
+  for t in "$@"; do
+    ver_valid "$t" || continue
+    if [[ -z $best || $(ver_cmp "$t" "$best") == 1 ]]; then best=$t; fi
+  done
+  printf '%s' "$best"
+}
+
+# update_row INSTALLED LATEST: the "Update" status line. Only a newer release
+# is ever offered; an installed version that is newer says so.
+update_row() {
+  local v=$1 latest=$2 hint=""
+  [[ $v == *-* && $BETA -eq 0 ]] && hint=" The latest beta is checked with: ovira update --beta"
+  if [[ -z $latest ]]; then
+    ui_item "$G_SEC" "Update" "could not check for a newer release"; return 0
+  fi
+  case "$(ver_verdict "$v" "$latest")" in
+    newer) ui_item "$G_UP" "Update" "$latest is available $G_FLOW Update Ovira (ovira update)" "$YEL" ;;
+    older) ui_item "$G_OK" "Update" "up to date: this version is newer than the latest release ($latest).$hint" "$GRN" ;;
+    same) ui_item "$G_OK" "Update" "up to date" "$GRN" ;;
+    *) ui_item "$G_SEC" "Update" "could not compare ${v:-this version} with $latest" ;;
+  esac
+}
+
+# update_gate INSTALLED LATEST: the decision of the update commands. Returns 0
+# to go on and install, 1 when there is nothing to do (it has said why). It
+# never lets an older release through on its own; a deliberate step back needs
+# --force and is checked again once the binary is known (guard_release).
+update_gate() {
+  local cur=$1 latest=$2 chan=stable
+  [[ $BETA -eq 1 ]] && chan=beta
+  [[ -n $latest ]] || die "Could not look up the newest $chan release. Check the network and try again."
+  case "$(ver_verdict "$cur" "$latest")" in
+    same)
+      if (( FORCE )); then info "Installing $latest again (--force)."; return 0; fi
+      ui_header; ok "Ovira $cur is the newest $chan release."; return 1 ;;
+    older)
+      if (( FORCE )); then
+        warn "$latest is older than the installed $cur (--force). It is installed only if nothing in use needs the newer version."
+        return 0
+      fi
+      ui_header
+      ok "Ovira $cur is newer than the newest $chan release ($latest). Nothing was changed."
+      [[ $cur == *-* && $BETA -eq 0 ]] && info "Betas are followed with: ovira update --beta. The stable release is offered when it is newer than this one."
+      return 1 ;;
+    *) info "Installed $cur $G_FLOW $latest"; return 0 ;;
+  esac
 }
 
 mktmp() {
@@ -1076,13 +1190,68 @@ restore_instances() {
   ok "VPN servers started again: $n"
 }
 
+# What Ovira creates outside its own data directory, by what it runs, and what
+# "uninstall" does with it (the Go code is the source: internal/xrayin,
+# mtproto, smartdns, egresshost, ovpn, ipsec). "other" is the other role
+# (node or panel) while it is still installed; shared items wait for it.
+#
+#   OpenVPN / OpenConnect / WireGuard   units $SLUG[-node]-ovpn|oc|wg@NAME and their templates
+#                                       (stop_instances and the uninstall itself)
+#   IPsec / L2TP                        unit $pre-ipsec.service; AppArmor block in
+#                                       the charon local override (this function)
+#   Outbound routing (egress)           unit $pre-egress.service, Psiphon units
+#                                       $pre-psiphon-N.service, nft table ovira_egress,
+#                                       policy routes (egress-net down); user $SLUG-egress
+#   Smart DNS                           unit $SLUG-smartdns.service, nft table ovira_smartdns
+#   Telegram proxy                      template + instances $SLUG-mtproto@, user ovira-mtproto,
+#                                       directory /var/lib/$SLUG-mtproto
+#   Xray                                template + instances $SLUG-xray@, user ovira-xray,
+#                                       directory /var/lib/$SLUG-xray, nft table ovira_xray;
+#                                       systemd's own system-ovira\x2dxray.slice ends with the units
+#   the installer                       /var/log/ovira-install.log
+#
+# Services, units, firewall tables and routes are always removed. Users,
+# runtime directories and the log hold or own data: only --purge removes them.
+# Packages (openvpn, ocserv, wireguard-tools, strongswan, xl2tpd, nftables) and
+# firewall ports the installer opened are shared with the system; they stay.
+
+# remove_service_user NAME: delete a system account Ovira created, and only
+# such an account (a system uid without a login shell), with its own group.
+remove_service_user() {
+  local u=$1 entry uid shell
+  entry=$(getent passwd "$u" 2>/dev/null) || return 0
+  [[ -n $entry ]] || return 0
+  uid=$(cut -d: -f3 <<<"$entry"); shell=$(cut -d: -f7 <<<"$entry")
+  [[ $uid =~ ^[0-9]+$ ]] && (( uid > 0 && uid < 1000 )) || return 0
+  [[ $shell == */nologin || $shell == */false ]] || return 0
+  userdel "$u" >/dev/null 2>&1 || true
+  if getent group "$u" >/dev/null 2>&1; then groupdel "$u" >/dev/null 2>&1 || true; fi
+}
+
+# remove_ipsec_apparmor DATADIR: drop the AppArmor override blocks Ovira wrote
+# for its IPsec directory (only its own lines, never the file).
+remove_ipsec_apparmor() {
+  local f=${APPARMOR_LOCAL:-/etc/apparmor.d/local/usr.lib.ipsec.charon} pre=$1/ tmp
+  [[ -f $f ]] && grep -qF "# BEGIN ovira-ipsec-apparmor: dir=$pre" "$f" || return 0
+  tmp=$(mktemp "$f.XXXXXX") || return 0
+  if awk -v b="# BEGIN ovira-ipsec-apparmor: dir=$pre" -v e="# END ovira-ipsec-apparmor: dir=$pre" \
+      'index($0, b) == 1 { skip = 1 } !skip { print } skip && index($0, e) == 1 { skip = 0 }' "$f" > "$tmp"; then
+    cat "$tmp" > "$f"
+  fi
+  rm -f "$tmp"
+  if command -v apparmor_parser >/dev/null 2>&1 && [[ -f /etc/apparmor.d/usr.lib.ipsec.charon ]]; then
+    apparmor_parser -r /etc/apparmor.d/usr.lib.ipsec.charon >/dev/null 2>&1 || true
+  fi
+}
+
 # remove_aux_units panel|node PURGE: stop, disable and delete the units Ovira
 # creates while it runs (outbound routing and its Psiphon tunnels, IPsec, and
-# the Smart DNS and Telegram proxy units a panel and a node on one host share),
-# so none is left restarting against data that is gone. The shared units stay
-# while the other role (node or panel) is still installed. The data of a kept
-# install is not touched: the next start recreates the units from it. PURGE=1
-# also deletes the Telegram proxy runtime directory.
+# the Smart DNS, Telegram proxy and Xray units a panel and a node on one host
+# share), with their firewall tables, so none is left running or restarting
+# against data that is gone. The shared units stay while the other role (node
+# or panel) is still installed. The data of a kept install is not touched: the
+# next start recreates the units from it. PURGE=1 also deletes the runtime
+# directories and the accounts of the Xray and Telegram proxy engines.
 remove_aux_units() {
   local scope=$1 purge=${2:-0} pre=$SLUG other=$UNITDIR/$SLUG-node.service dir=$DATA f u net
   if [[ $scope == node ]]; then pre=$SLUG-node; other=$UNITDIR/$SLUG.service; dir=$NDATA; fi
@@ -1091,8 +1260,9 @@ remove_aux_units() {
   for f in "$UNITDIR/$pre"-psiphon-*.service; do [[ -e $f ]] && units+=("${f##*/}"); done
   if [[ ! -f $other ]]; then
     units+=("$SLUG-smartdns.service")
-    while IFS= read -r u; do [[ -n "$u" ]] && units+=("$u"); done < <(instance_units "$SLUG-mtproto")
-    units+=("$SLUG-mtproto@.service")
+    # instances first, then the template they come from
+    while IFS= read -r u; do [[ -n "$u" ]] && units+=("$u"); done < <(instance_units "$SLUG-mtproto" "$SLUG-xray")
+    units+=("$SLUG-mtproto@.service" "$SLUG-xray@.service")
   fi
   for u in "${units[@]}"; do
     if [[ -e $UNITDIR/$u || -d $UNITDIR/$u.d ]] || systemctl is-enabled "$u" >/dev/null 2>&1 || systemctl is-active "$u" >/dev/null 2>&1; then
@@ -1103,7 +1273,18 @@ remove_aux_units() {
   done
   net=$dir/egress/run/net.json
   if [[ -x $BIN && -f $net ]]; then "$BIN" egress-net down "$net" >/dev/null 2>&1 || true; fi
-  if [[ $purge -eq 1 && ! -f $other ]]; then rm -rf "/var/lib/$SLUG-mtproto"; fi
+  remove_ipsec_apparmor "$dir"
+  if [[ ! -f $other ]]; then
+    # The units remove their own tables when they stop; this catches a table a
+    # crashed or deleted unit left behind. Only Ovira's own tables.
+    if command -v nft >/dev/null 2>&1; then
+      for f in ovira_xray ovira_smartdns ovira_egress; do nft delete table inet "$f" >/dev/null 2>&1 || true; done
+    fi
+    if [[ $purge -eq 1 ]]; then
+      rm -rf "${VARLIB:-/var/lib}/$SLUG-mtproto" "${VARLIB:-/var/lib}/$SLUG-xray"
+      for f in ovira-xray ovira-mtproto "$SLUG-egress"; do remove_service_user "$f"; done
+    fi
+  fi
   systemctl daemon-reload >/dev/null 2>&1 || true
 }
 
@@ -1345,6 +1526,17 @@ ready_card_node() { # ready_card_node KEY ADDRESS [kept]
   card_end
 }
 
+# guard_release: with the new binary staged, never replace what is installed by
+# an older release. A node has no panel data to check a downgrade against, so
+# the panel (which does) is where an older node release is chosen.
+guard_release() {
+  local cur new
+  cur=$(installed_version); new=$("$BIN.new" version 2>/dev/null | awk '{print $2}')
+  [[ "$(ver_verdict "$cur" "$new")" == older ]] || return 0
+  rm -f "$BIN.new"
+  die "Ovira $new is older than the installed node $cur, so it was not installed. Nothing was changed. A node is moved to an older release only from its panel, which checks what is in use."
+}
+
 do_install_node() {
   need_root; need_systemd
   local mode=install
@@ -1371,6 +1563,7 @@ do_install_node() {
 
   ensure_base_tools
   get_binary
+  [[ $mode == update ]] && guard_release
   if (( wipe )); then echo; remove_aux_units node 1; backup_leftover "$SLUG-node" "$NCONFDIR" "$NDATA"; fi
   run "Preparing network tools ($OS_NAME)" pkg_install iptables || die "Could not install network tools."
   place_binary
@@ -1472,7 +1665,9 @@ do_uninstall() {
   fi
   systemctl daemon-reload
   if [[ $purge -eq 1 ]]; then
-    rm -rf "${NCONFDIR:?}" "${NDATA:?}"; ok "Ovira node removed, including its data and key."
+    rm -rf "${NCONFDIR:?}" "${NDATA:?}"
+    [[ -f $UNITDIR/${SLUG}.service ]] || rm -f "$LOGFILE"   # the installer log goes with the last Ovira role
+    ok "Ovira node removed, including its data and key."
   else
     ok "Ovira node removed. Data kept in $NDATA and $NCONFDIR."
     info "Run the installer again to reinstall with it (or choose a fresh install)."
@@ -1498,13 +1693,7 @@ node_status_lines() {
   allow=$(node_allow_from)
   if [[ -n "$allow" ]]; then ui_item "$G_SEC" "Panel access" "only calls from $allow"; else ui_item "$G_SEC" "Panel access" "any address (the node key is still required)"; fi
   ui_item "$G_SEC" "Node key" "choose Show node key to see it"
-  if [[ -z "$latest" ]]; then
-    ui_item "$G_SEC" "Update" "could not check for a newer release"
-  elif [[ -n "$v" && "$latest" != "v$v" ]]; then
-    ui_item "$G_UP" "Update" "$latest is available $G_FLOW Update Ovira (ovira update)" "$YEL"
-  else
-    ui_item "$G_OK" "Update" "up to date" "$GRN"
-  fi
+  update_row "$v" "$latest"
 }
 
 cmd_status() {
@@ -1576,13 +1765,10 @@ cmd_update() {
   fi
   local cur latest; cur=$(installed_version)
   latest=$(latest_tag)
-  if [[ -n "$latest" && "$latest" == "v$cur" && $FORCE -eq 0 ]]; then
-    ui_header
-    ok "Ovira $cur is the newest release."
+  if ! update_gate "$cur" "$latest"; then
     mktmp; [[ -f "$LIBDIR/node.sh" ]] || { set_release_base "$latest"; install_manager; }
     return 0
   fi
-  [[ -n "$latest" ]] && info "Installed $cur $G_FLOW $latest"
   TAG=$latest
   do_install_node
 }
@@ -1595,7 +1781,7 @@ cmd_help() {
     ovira                 menu
     ovira status          state, version, address, node key
     ovira key             print the node key
-    ovira update          install the newest release (--beta for the beta channel)
+    ovira update          install a newer release (--beta for the beta channel); never an older one
     ovira logs [-f]       show (or follow) the log
     ovira start|stop|restart
     ovira uninstall [--purge]
@@ -1622,7 +1808,7 @@ SELF_SUM=""
 
 menu_build() {
   local upd="Update Ovira" v; v=$(installed_version)
-  [[ -n "$MENU_LATEST" && -n "$v" && "$MENU_LATEST" != "v$v" ]] && upd="Update Ovira ($MENU_LATEST available)"
+  [[ -n "$MENU_LATEST" && "$(ver_verdict "$v" "$MENU_LATEST")" == newer ]] && upd="Update Ovira ($MENU_LATEST available)"
   menu_reset
   menu_section "NODE"
   menu_add status "Status & node key" "State, version, address, panel access and the node key."
