@@ -14,6 +14,7 @@ Press **New inbound** and pick **Xray**. Each scenario fills in the rest for you
 | **Classic VMess** | You need VMess for older apps. |
 | **Trojan** | You need Trojan. |
 | **Shadowsocks** | You need Shadowsocks. |
+| **Hysteria 2** | Fast connections over UDP on lossy networks. It does not work where UDP is blocked. |
 | **Manual (advanced)** | You want to choose every setting yourself. |
 
 ## Create one
@@ -27,6 +28,7 @@ The port and the other settings are chosen for you, and you can change them afte
 - **Direct** needs nothing else.
 - **CDN** needs a domain on Cloudflare that points to the node.
 - **Relay** needs the IP addresses of your relay servers. Once set, only the relays can connect, so direct connections stop working. The panel shows example configurations for the relay servers.
+- **Hysteria 2** works without a domain. Add one to use a trusted certificate. Optional: obfuscation, a bandwidth limit for the server, and port hopping (a UDP port range that clients jump between).
 
 ## Clients
 

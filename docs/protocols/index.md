@@ -20,7 +20,7 @@ AmneziaWG is not a fourth protocol in the **New inbound** form. It is a WireGuar
 
 ## Xray
 
-An Xray inbound serves proxy apps such as Happ, v2rayNG and Hiddify with **VLESS**, **VMess**, **Trojan** or **Shadowsocks**, using Reality, TLS and the common transports. It has no setup file: the client copies the subscription link into the app, which shows traffic, expiry and a support button. Pick a scenario in **New inbound** (direct, behind a CDN, behind a relay, and others) and the panel fills in the rest. Speed and device limits work as on the other protocols, and Xray inbounds can use outbounds and routing rules. Details are in [Xray inbounds](/use/xray-inbounds).
+An Xray inbound serves proxy apps such as Happ, v2rayNG and Hiddify with **VLESS**, **VMess**, **Trojan**, **Shadowsocks** or **Hysteria 2**, using Reality, TLS and the common transports. It has no setup file: the client copies the subscription link into the app, which shows traffic, expiry and a support button. Pick a scenario in **New inbound** (direct, behind a CDN, behind a relay, and others) and the panel fills in the rest. Speed and device limits work as on the other protocols, and Xray inbounds can use outbounds and routing rules. Details are in [Xray inbounds](/use/xray-inbounds).
 
 ## Telegram proxy and Smart DNS
 
@@ -70,7 +70,7 @@ Two inbounds cannot use the same port and protocol on one node. OpenConnect on T
 - [WireGuard and AmneziaWG](./wireguard): devices, Amnezia mode and the `.conf` files.
 - [OpenConnect](./openconnect): certificates, camouflage and the Cisco app.
 - [IKEv2 and L2TP/IPsec](./ipsec): built-in device VPNs, setup files and certificates.
-- [Xray inbounds](/use/xray-inbounds): VLESS, VMess, Trojan and Shadowsocks for proxy apps.
+- [Xray inbounds](/use/xray-inbounds): VLESS, VMess, Trojan, Shadowsocks and Hysteria 2 for proxy apps.
 - [Telegram proxy (MTProto)](./mtproto): a personal proxy link for Telegram.
 - [Smart DNS](./smart-dns): DNS for services that block Iranian addresses.
 - [Client apps](./apps): which app to install on which platform.
