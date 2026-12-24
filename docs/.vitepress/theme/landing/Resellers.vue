@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { withBase } from "vitepress";
 import { fd, LINKS } from "./copy";
+import Star from "../components/Star.vue";
 import { useCopy } from "./use";
 
 const { fa, t, prefix } = useCopy();
@@ -14,7 +15,6 @@ const pct = (a: { used: number; pool: number }) => Math.round((a.used / a.pool) 
   <section :id="r.id" class="ov-section resellers">
     <div class="ov-wrap">
       <header class="ov-head" data-reveal>
-        <p class="ov-eyebrow">{{ r.n }}</p>
         <h2 class="ov-h2">{{ r.title }}</h2>
         <p class="ov-lede">{{ r.lede }}</p>
       </header>
@@ -22,7 +22,7 @@ const pct = (a: { used: number; pool: number }) => Math.round((a.used / a.pool) 
       <div class="grid">
         <figure class="tree" data-reveal>
           <div class="owner ov-card">
-            <span class="ring" aria-hidden="true" />
+            <Star class="me" />
             <div>
               <b>{{ r.owner }}</b>
               <small>{{ r.ownerSub }}</small>
@@ -52,7 +52,7 @@ const pct = (a: { used: number; pool: number }) => Math.round((a.used / a.pool) 
         </figure>
 
         <div class="facts" data-reveal>
-          <ul>
+          <ul class="ov-facts">
             <li v-for="x in r.facts" :key="x">{{ x }}</li>
           </ul>
           <a class="ov-link" :href="withBase(prefix + LINKS.resellers)">{{ r.link }}</a>
@@ -97,14 +97,8 @@ const pct = (a: { used: number; pool: number }) => Math.round((a.used / a.pool) 
   color: var(--vp-c-text-2);
   font-size: 13.5px;
 }
-.ring {
-  width: 28px;
-  height: 28px;
-  border: 6px solid var(--vp-c-brand-3);
-  border-radius: 50%;
-  background: var(--o-station);
-  box-shadow: 0 0 14px var(--o-glow);
-}
+.me { --s: 38px; }
+.me :deep(path) { fill: var(--o-live); }
 
 /* one trunk down, one bar across, a drop to each account: right angles only */
 .bus {
@@ -117,9 +111,9 @@ const pct = (a: { used: number; pool: number }) => Math.round((a.used / a.pool) 
   top: 0;
   bottom: 0;
   inset-inline-start: 50%;
-  width: 4px;
+  width: 3px;
   margin-inline-start: -2px;
-  background: var(--vp-c-text-3);
+  background: var(--o-line-strong);
 }
 .accts {
   position: relative;
@@ -140,7 +134,7 @@ const pct = (a: { used: number; pool: number }) => Math.round((a.used / a.pool) 
     top: 0;
     inset-inline: calc(16.66% - 2px);
     height: 26px;
-    border: 4px solid var(--vp-c-text-3);
+    border: 3px solid var(--o-line-strong);
     border-bottom: 0;
     border-radius: 14px 14px 0 0;
   }
@@ -149,10 +143,10 @@ const pct = (a: { used: number; pool: number }) => Math.round((a.used / a.pool) 
     position: absolute;
     top: -34px;
     inset-inline-start: 50%;
-    width: 4px;
+    width: 3px;
     height: 34px;
     margin-inline-start: -2px;
-    background: var(--vp-c-text-3);
+    background: var(--o-line-strong);
   }
   .bus { display: none; }
   .tree { padding-top: 0; }
@@ -161,7 +155,7 @@ const pct = (a: { used: number; pool: number }) => Math.round((a.used / a.pool) 
 @media (max-width: 699px) {
   .accts {
     padding-inline-start: 22px;
-    border-inline-start: 4px solid var(--vp-c-text-3);
+    border-inline-start: 3px solid var(--o-line-strong);
     margin-inline-start: 18px;
   }
   .bus { display: none; }
@@ -242,29 +236,5 @@ figcaption {
   color: var(--vp-c-text-2);
 }
 
-.facts ul {
-  display: grid;
-  gap: 14px;
-  margin: 0 0 20px;
-  padding: 0;
-  list-style: none;
-}
-.facts li {
-  position: relative;
-  padding-inline-start: 26px;
-  font-size: 16.5px;
-  line-height: 1.7;
-}
-[dir="rtl"] .facts li { line-height: 2; }
-.facts li::before {
-  content: "";
-  position: absolute;
-  top: 0.6em;
-  inset-inline-start: 0;
-  width: 12px;
-  height: 12px;
-  border: 3px solid var(--vp-c-brand-3);
-  border-radius: 50%;
-  background: var(--o-station);
-}
+.facts ul { margin-bottom: 24px; }
 </style>

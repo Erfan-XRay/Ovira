@@ -2,6 +2,7 @@
 import { computed, ref } from "vue";
 import { withBase } from "vitepress";
 import { LINKS, fd } from "./copy";
+import { star } from "./knot";
 import { mx, roundedPath, tabKeys, useCopy, useLive } from "./use";
 
 const { fa, t, prefix } = useCopy();
@@ -110,10 +111,9 @@ const ms = computed(() => (fa.value ? fd(42) : "42"));
 </script>
 
 <template>
-  <section :id="r.id" ref="root" class="ov-section routing" :class="{ live: live && !reduced }">
+  <section :id="r.id" ref="root" class="ov-section routing deep" :class="{ live: live && !reduced }">
     <div class="ov-wrap">
       <header class="ov-head" data-reveal>
-        <p class="ov-eyebrow">{{ r.n }}</p>
         <h2 class="ov-h2">{{ r.title }}</h2>
         <p class="ov-lede">{{ r.lede }}</p>
       </header>
@@ -128,7 +128,7 @@ const ms = computed(() => (fa.value ? fd(42) : "42"));
           :aria-selected="cur === i"
           aria-controls="rt-panel"
           :tabindex="cur === i ? 0 : -1"
-          :class="['tab', { on: cur === i }]"
+          :class="['ov-tab', { on: cur === i }]"
           @click="pick(i)"
           @keydown="tabKeys($event, r.presets.length, cur, pick, fa)"
         >
@@ -155,16 +155,9 @@ const ms = computed(() => (fa.value ? fd(42) : "42"));
 
               <!-- exits -->
               <g v-for="e in ['warp', 'nord', 'direct', 'block']" :key="'s' + e" class="exit" :class="['x-' + e, { on: used.has(e) }]">
-                <circle :cx="g.exits[e][0]" :cy="g.exits[e][1]" r="13" class="st" />
+                <path :d="star(g.exits[e][0], g.exits[e][1], 17)" class="st" />
                 <path v-if="e === 'block'" :d="`M${g.exits[e][0] - 5} ${g.exits[e][1] - 5}l10 10m0-10l-10 10`" class="xmark" />
                 <text :x="g.exits[e][0]" :y="g.exits[e][1] + (gi ? 30 : -22)" class="lbl strong" text-anchor="middle">{{ r.exits[e] }}</text>
-              </g>
-
-              <!-- engine -->
-              <g class="engine">
-                <circle :cx="g.engine[0]" :cy="g.engine[1]" r="40" class="ring" />
-                <circle :cx="g.engine[0]" :cy="g.engine[1]" r="30" class="core" />
-                <text :x="g.engine[0]" :y="g.engine[1] + 5" class="lbl strong" text-anchor="middle">{{ r.engine }}</text>
               </g>
 
               <!-- clients -->
@@ -188,6 +181,13 @@ const ms = computed(() => (fa.value ? fd(42) : "42"));
                   <circle r="7" />
                   <text v-if="!gi" y="-14" class="pkT" text-anchor="middle">{{ p.host }}</text>
                 </g>
+              </g>
+
+              <!-- engine -->
+              <g class="engine">
+                <path :d="star(g.engine[0], g.engine[1], 54, 22.5)" class="ring" />
+                <path :d="star(g.engine[0], g.engine[1], 46)" class="core" />
+                <text :x="g.engine[0]" :y="g.engine[1] + 5" class="lbl strong" text-anchor="middle">{{ r.engine }}</text>
               </g>
             </svg>
           </template>
@@ -223,7 +223,7 @@ const ms = computed(() => (fa.value ? fd(42) : "42"));
             <p class="ex">{{ r.test.example }}</p>
           </div>
 
-          <a class="ov-btn primary" :href="withBase(prefix + LINKS.routing)">{{ r.link }}</a>
+          <a class="ov-btn" :href="withBase(prefix + LINKS.routing)">{{ r.link }}</a>
         </aside>
       </div>
     </div>
@@ -232,25 +232,6 @@ const ms = computed(() => (fa.value ? fd(42) : "42"));
 
 <style scoped>
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.tab {
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--o-line-strong);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--vp-c-text-2);
-  font-size: 15px;
-  font-weight: 650;
-  cursor: pointer;
-  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.35s var(--o-spring);
-}
-.tab:hover { color: var(--vp-c-text-1); transform: translateY(-2px); }
-.tab.on {
-  border-color: var(--vp-c-brand-3);
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-text-1);
-  box-shadow: 0 10px 26px -16px var(--o-glow);
-}
 
 .stage { display: grid; gap: 18px; }
 @media (min-width: 1060px) { .stage { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } }
@@ -287,16 +268,16 @@ const ms = computed(() => (fa.value ? fd(42) : "42"));
 .live .br.on { animation: dash 0.9s linear infinite; }
 @keyframes dash { to { stroke-dashoffset: -32; } }
 
-.exit .st { fill: var(--o-station); stroke: var(--c); stroke-width: 4; opacity: 0.4; transition: opacity 0.4s, filter 0.4s; }
+.exit .st { stroke-linejoin: round; fill: var(--o-station); stroke: var(--c); stroke-width: 4; opacity: 0.4; transition: opacity 0.4s, filter 0.4s; }
 .exit.on .st { opacity: 1; filter: drop-shadow(0 0 8px var(--c)); }
 .exit .lbl { opacity: 0.5; transition: opacity 0.4s; }
 .exit.on .lbl { opacity: 1; }
 .xmark { stroke: var(--c); stroke-width: 2.5; stroke-linecap: round; }
 
-.ring { fill: none; stroke: var(--vp-c-brand-3); stroke-width: 2; stroke-dasharray: 4 9; transform-box: fill-box; transform-origin: center; }
-.live .ring { animation: spin 14s linear infinite; }
+.ring { fill: none; stroke: var(--vp-c-brand-3); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
+.live .ring { animation: spin 40s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.core { fill: var(--o-station); stroke: var(--vp-c-brand-3); stroke-width: 3; filter: drop-shadow(0 0 14px var(--o-glow)); }
+.core { fill: var(--o-station); stroke: var(--vp-c-brand-3); stroke-width: 3;  }
 .me { fill: var(--o-station); stroke: var(--vp-c-text-2); stroke-width: 3; }
 .dev { fill: none; stroke: var(--vp-c-text-1); stroke-width: 2; }
 .dev circle { fill: var(--vp-c-text-1); stroke: none; }
@@ -317,6 +298,14 @@ const ms = computed(() => (fa.value ? fd(42) : "42"));
 .live .pk { animation-play-state: running; }
 .pk circle { fill: var(--o-station); stroke: var(--c); stroke-width: 3.5; filter: drop-shadow(0 0 6px var(--c)); }
 .pkT { fill: var(--vp-c-text-1); font-family: var(--vp-font-family-mono); font-size: 12px; paint-order: stroke; stroke: var(--o-station); stroke-width: 4px; stroke-linejoin: round; }
+/* the name shows on the way, not over the stations at both ends */
+.pkT { opacity: 0; animation: name 6.6s linear infinite; animation-delay: inherit; animation-play-state: paused; }
+.live .pkT { animation-play-state: running; }
+@keyframes name {
+  0%, 16% { opacity: 0; }
+  22%, 72% { opacity: 1; }
+  79%, 100% { opacity: 0; }
+}
 @keyframes ride {
   0% { offset-distance: 0%; opacity: 0; }
   6% { opacity: 1; }
@@ -336,9 +325,8 @@ const ms = computed(() => (fa.value ? fd(42) : "42"));
   .side { grid-template-columns: 1fr 1fr; }
   .side .ov-btn { grid-column: 1 / -1; justify-self: start; }
 }
-.cap { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vp-c-text-2); }
-.cap span { font-weight: 500; letter-spacing: 0; text-transform: none; }
-[dir="rtl"] .cap { letter-spacing: 0; }
+.cap { margin: 0 0 12px; font-size: 14.5px; font-weight: 700; color: var(--vp-c-text-2); }
+.cap span { font-weight: 500; }
 .rules, .test { padding: 18px; }
 ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .rule {
@@ -350,7 +338,7 @@ ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
   padding: 10px;
   border: 1px solid var(--o-line);
   border-radius: 12px;
-  background: var(--vp-c-bg-soft);
+  background: var(--o-raise-2);
   animation: in 0.5s var(--o-out) backwards;
 }
 .rule:nth-child(2) { animation-delay: 0.07s; }

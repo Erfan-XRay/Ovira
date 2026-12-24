@@ -1,0 +1,112 @@
+/*
+  Gereh: the knot of Persian tilework, and the Persian word for a node.
+  Lapis grounds, one turquoise that means "live", a saffron point for what
+  needs a look, and a lighter lapis for the second line. The panel uses the
+  same palette.
+*/
+
+:root {
+  --vp-font-family-base: "Hanken Grotesk Variable", "Dastkhat", system-ui, sans-serif;
+  --vp-font-family-mono: "JetBrains Mono Variable", "Dastkhat", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --o-display: "Bricolage Grotesque Variable", "Dastkhat", system-ui, sans-serif;
+  --o-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --o-spring: cubic-bezier(0.3, 1.3, 0.5, 1);
+
+  /* the khatam tile, used as a mask so it takes any colour */
+  --o-khatam: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M96 48 81.9 62.1V81.9H62.1L48 96 33.9 81.9H14.1V62.1L0 48 14.1 33.9V14.1H33.9L48 0 62.1 14.1H81.9V33.9Z'/%3E%3Cpath d='M63.7 54.5 57.2 57.2 54.5 63.7 48 61 41.5 63.7 38.8 57.2 32.3 54.5 35 48 32.3 41.5 38.8 38.8 41.5 32.3 48 35 54.5 32.3 57.2 38.8 63.7 41.5 61 48Z' opacity='.6'/%3E%3C/svg%3E");
+  /* one eight-pointed star, for markers */
+  --o-star: polygon(50% 0, 64.65% 14.65%, 85.36% 14.65%, 85.36% 35.36%, 100% 50%, 85.36% 64.65%, 85.36% 85.36%, 64.65% 85.36%, 50% 100%, 35.36% 85.36%, 14.65% 85.36%, 14.65% 64.65%, 0 50%, 14.65% 35.36%, 14.65% 14.65%, 35.36% 14.65%);
+
+  --o-ground: #e9edf7;
+  --o-raise: #ffffff;
+  --o-raise-2: #f3f6fc;
+  --o-line: rgba(24, 40, 110, 0.12);
+  --o-line-strong: rgba(24, 40, 110, 0.24);
+  --o-edge: rgba(255, 255, 255, 0.9);
+  --o-glass: rgba(255, 255, 255, 0.82);
+  --o-shadow: rgba(18, 30, 84, 0.24);
+  --o-tile: rgba(24, 40, 110, 0.07);
+  --o-live: #14c2b2;
+  --o-live-text: #00655c;
+  --o-live-wash: rgba(20, 194, 178, 0.13);
+  --o-glow: rgba(20, 194, 178, 0.35);
+  --o-second: #435bd0;
+  --o-saffron: #a85f00;
+  --o-good: #17743d;
+  --o-bad: #bd2c35;
+  --o-strap: #ffffff;
+  --o-code: #f7f9fe;
+
+  --vp-c-bg: var(--o-ground);
+  --vp-c-bg-alt: #f3f6fc;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f3f6fc;
+  --vp-c-text-1: #0c1436;
+  --vp-c-text-2: #414c78;
+  --vp-c-text-3: #5c678f;
+  --vp-c-divider: var(--o-line);
+  --vp-c-gutter: var(--o-line);
+  --vp-c-brand-1: var(--o-live-text);
+  --vp-c-brand-2: #007a6f;
+  --vp-c-brand-3: var(--o-live);
+  --vp-c-brand-soft: var(--o-live-wash);
+  --vp-button-brand-text: #001a17;
+  --vp-button-brand-bg: var(--o-live);
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-hover-text: #001a17;
+  --vp-button-brand-hover-bg: #2ad4c4;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-active-text: #001a17;
+  --vp-button-brand-active-bg: #10ab9d;
+  --vp-code-block-bg: var(--o-code);
+  --vp-code-color: var(--vp-c-text-1);
+  --vp-nav-bg-color: transparent;
+  --vp-sidebar-bg-color: transparent;
+  --vp-local-nav-bg-color: var(--o-glass);
+  --vp-local-search-highlight-bg: var(--o-live);
+  --vp-local-search-highlight-text: #001a17;
+}
+
+.dark {
+  --o-ground: #080d22;
+  --o-raise: #0f1633;
+  --o-raise-2: #162043;
+  --o-line: rgba(158, 178, 255, 0.13);
+  --o-line-strong: rgba(158, 178, 255, 0.26);
+  --o-edge: rgba(190, 205, 255, 0.07);
+  --o-glass: rgba(13, 20, 48, 0.8);
+  --o-shadow: rgba(2, 4, 18, 0.75);
+  --o-tile: rgba(158, 178, 255, 0.06);
+  --o-live: #2ee6d2;
+  --o-live-text: #4cebd9;
+  --o-live-wash: rgba(46, 230, 210, 0.1);
+  --o-glow: rgba(46, 230, 210, 0.34);
+  --o-second: #7f97ff;
+  --o-saffron: #ffb53d;
+  --o-good: #63e58d;
+  --o-bad: #ff7272;
+  --o-strap: #0c1330;
+  --o-code: #0a1029;
+
+  --vp-c-bg-alt: #0c1330;
+  --vp-c-bg-elv: #131c40;
+  --vp-c-bg-soft: #111a3a;
+  --vp-c-text-1: #eef2ff;
+  --vp-c-text-2: #b2bde0;
+  --vp-c-text-3: #8592c0;
+  --vp-c-brand-2: #35d9c7;
+  --vp-button-brand-text: #001f1c;
+  --vp-button-brand-hover-text: #001f1c;
+  --vp-button-brand-hover-bg: #5cf0df;
+  --vp-button-brand-active-bg: #22c9b7;
+}
+
+[dir="rtl"] {
+  --vp-font-family-base: "Dastkhat", "Hanken Grotesk Variable", system-ui, sans-serif;
+  --o-display: "Dastkhat Bar", "Dastkhat", "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+
+/* Persian letters join; spacing them apart breaks words. */
+[dir="rtl"] body * {
+  letter-spacing: 0 !important;
+}

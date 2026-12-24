@@ -2,6 +2,38 @@
 
 What changed in each minor release, newest first. Patch releases are folded into the minor release they belong to. The full notes are on the [GitHub releases page](https://github.com/Erfan-XRay/Ovira/releases). Update from the panel or with `ovira update`; see [Update the panel and nodes](/start/update).
 
+## 2.8
+
+December 24, 2026. **A new look** for the whole panel: a new design, logo and sign-in page, a grouped menu, one button to create anything and a tab bar on phones. Pages move in the direction of the menu and show their shape while data loads. Creating a client, a node or an inbound takes a few short steps. New installs start in Persian; installed panels keep their language. **Xray 26.11.9**, with the version of each server shown in the panel; after a new Xray is installed on a node, its inbounds move to it right away. Update the panel and its nodes together.
+
+## 2.7
+
+December 19, 2026. The **Persian calendar** in the panel and on the subscription page, chosen under [Settings](/use/settings). Plans can be paid in toman by card transfer, when the seller has turned it on. Updating several nodes shows progress step by step and keeps going when you leave the page. L2TP without IPsec for old modems (off by default, not encrypted). New cards on the overview, and a switch that turns animations off.
+
+## 2.6
+
+December 11, 2026. **Hysteria 2** for [Xray inbounds](/use/xray-inbounds), with port hopping, optional obfuscation and a speed limit per client. You can choose a client's subscription link, UUID and password yourself, in the panel and through the API. WireGuard fixes, including sites and apps that did not open on some devices.
+
+## 2.5
+
+December 10, 2026. **Average usage** per day and per month for each client, on the client page, the overview and the reports. A **daily speed limit** that slows a client down after a set amount and starts again at midnight, panel time. Xray inbounds no longer drop connections every few minutes.
+
+## 2.4
+
+December 5, 2026. On the [subscription page](/use/subscription-page), an inbound that runs on several servers has one named config per server. The importer accepts older 3x-ui versions. A new sign-in page.
+
+## 2.3
+
+December 4, 2026. **Move from another panel**: bring clients from Marzban, PasarGuard or 3x-ui with their usage and expiry, and keep their old links working. A **wallet for resellers** with a price per plan, or per GB and per day. Speed tiers by usage, a CSV export of clients, and sales and usage reports for any period.
+
+## 2.2
+
+December 2, 2026. **Support tickets** inside the panel, with screenshots and replies in your notifications.
+
+## 2.1
+
+November 29, 2026. **A shop for each account**: every admin and reseller can have their own shop name, logo and support links on the subscription page. Installing the panel no longer installs OpenVPN; each protocol is installed when an inbound needs it, and its version is updated from the node's **Protocols** tab.
+
 ## 2.0.1
 
 November 20, 2026. Each license runs on one panel at a time, on every plan. `ovira uninstall` now frees the license, so it can be activated on another server at once. The **License** page explains the rule and, when a key is active on another panel, shows when that panel was last seen and when the license frees itself. See [License](/use/license).

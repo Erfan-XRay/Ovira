@@ -56,8 +56,10 @@ const sessionLabel = computed(() => (fa.value ? "فقط نشست" : "session onl
   min-width: 4.4em;
   min-height: 26px;
   padding: 2px 9px;
-  border: 1px solid transparent;
+  border: 1px solid color-mix(in srgb, var(--k) 45%, transparent);
   border-radius: 8px;
+  background: color-mix(in srgb, var(--k) 13%, transparent);
+  color: var(--k);
   font-family: var(--vp-font-family-mono);
   font-size: 11.5px;
   font-weight: 600;
@@ -65,65 +67,11 @@ const sessionLabel = computed(() => (fa.value ? "فقط نشست" : "session onl
   line-height: 1.4;
 }
 
-.ov-method.is-get {
-  color: #05505a;
-  background: #d7f4f8;
-  border-color: #8bd9e4;
-}
-
-.ov-method.is-post {
-  color: #2f5b00;
-  background: #e6f8c8;
-  border-color: #b7e27a;
-}
-
-.ov-method.is-put {
-  color: #6b4a00;
-  background: #fdf0cc;
-  border-color: #e6c574;
-}
-
-.ov-method.is-patch {
-  color: #4b2d8a;
-  background: #ece2ff;
-  border-color: #c9b3ff;
-}
-
-.ov-method.is-delete {
-  color: #8a1f1a;
-  background: #fbe0df;
-  border-color: #eba6a2;
-}
-
-:global(.dark .ov-method.is-get) {
-  color: #8feaf4;
-  background: #0c3b41;
-  border-color: #1b6a76;
-}
-
-:global(.dark .ov-method.is-post) {
-  color: #c4f82a;
-  background: #24380a;
-  border-color: #4a6b12;
-}
-
-:global(.dark .ov-method.is-put) {
-  color: #ffd166;
-  background: #3a2c08;
-  border-color: #6d5510;
-}
-
-:global(.dark .ov-method.is-patch) {
-  color: #c9b3ff;
-  background: #2a1d45;
-  border-color: #4f3a80;
-}
-
-:global(.dark .ov-method.is-delete) {
-  color: #ff9b94;
-  background: #3d1513;
-  border-color: #702a26;
-}
+.ov-method.is-get { --k: var(--o-second); }
+.ov-method.is-post { --k: var(--o-live-text); }
+.ov-method.is-put { --k: var(--o-saffron); }
+.ov-method.is-patch { --k: var(--o-saffron); }
+.ov-method.is-delete { --k: var(--o-bad); }
 
 .ov-path {
   flex: 1 1 16ch;

@@ -1,10 +1,10 @@
 <div align="center">
 
-<a href="https://erfan-xray.github.io/Ovira/"><img src="assets/hero.webp" alt="Ovira: a self-hosted VPN panel for your own servers" width="100%"></a>
+<a href="https://erfan-xray.github.io/Ovira/"><img src="assets/hero.webp" alt="Ovira, a VPN panel for your own servers: the overview page on a desktop and a client's subscription page on a phone" width="100%"></a>
 
 <br>
 
-[![Release](https://img.shields.io/github/v/release/Erfan-XRay/Ovira?style=for-the-badge&color=c4f82a&labelColor=0b1300&label=release)](https://github.com/Erfan-XRay/Ovira/releases/latest) [![Downloads](https://img.shields.io/github/downloads/Erfan-XRay/Ovira/total?style=for-the-badge&color=46d6e6&labelColor=0b1300)](https://github.com/Erfan-XRay/Ovira/releases) [![Platform](https://img.shields.io/badge/linux-amd64%20%C2%B7%20arm64-c4f82a?style=for-the-badge&labelColor=0b1300)](#install) [![Free plan](https://img.shields.io/badge/free%20plan-5%20clients%20%C2%B7%202%20nodes-46d6e6?style=for-the-badge&labelColor=0b1300)](#plans)
+[![Release](https://img.shields.io/github/v/release/Erfan-XRay/Ovira?style=for-the-badge&color=14c2b2&labelColor=0b1230&label=release)](https://github.com/Erfan-XRay/Ovira/releases/latest) [![Downloads](https://img.shields.io/github/downloads/Erfan-XRay/Ovira/total?style=for-the-badge&color=7f97ff&labelColor=0b1230)](https://github.com/Erfan-XRay/Ovira/releases) [![Platform](https://img.shields.io/badge/linux-amd64%20%C2%B7%20arm64-14c2b2?style=for-the-badge&labelColor=0b1230)](#install) [![Free plan](https://img.shields.io/badge/free%20plan-5%20clients%20%C2%B7%202%20nodes-7f97ff?style=for-the-badge&labelColor=0b1230)](#plans)
 
 **[Website & docs](https://erfan-xray.github.io/Ovira/)** &nbsp;·&nbsp; **[مستندات فارسی](https://erfan-xray.github.io/Ovira/fa/)** &nbsp;·&nbsp; **[README فارسی](README.fa.md)** &nbsp;·&nbsp; **[Releases](https://github.com/Erfan-XRay/Ovira/releases)**
 
@@ -12,27 +12,27 @@
 
 <br>
 
-**Ovira** is a self-hosted VPN panel for Linux servers: one binary with the web UI built in. Create clients with traffic and time limits, hand each one a single subscription link, and run **OpenVPN, WireGuard / AmneziaWG, OpenConnect, IKEv2, L2TP/IPsec and Xray (VLESS, VMess, Trojan, Shadowsocks)** on the panel's own server and on as many nodes as your plan allows. Send traffic out through other servers with **outbound routing**. No Docker, no database to set up, no config files to edit.
+**Ovira** is a self-hosted VPN panel for Linux servers: one binary with the web UI built in. Create clients with traffic and time limits, hand each one a single subscription link, and run **OpenVPN, WireGuard / AmneziaWG, OpenConnect, IKEv2, L2TP/IPsec, Xray (VLESS, VMess, Trojan, Shadowsocks, Hysteria 2), a Telegram proxy and Smart DNS** on the panel's own server and on as many nodes as your plan allows. Send traffic out through other servers with **outbound routing**. No Docker, no database to set up, no config files to edit.
 
-> **Ovira 2.0 is out.** Xray inbounds with VLESS, VMess, Trojan and Shadowsocks, subscription links for proxy apps, Telegram notifications and webhooks, client templates, scheduled backups to S3 and SFTP, and node health. See [what's new](#whats-new-in-20).
+> **Ovira 2.8 is out**, with a new look for the whole panel, easier forms, Persian as the first language and Xray 26.11.9. See [what's new](#whats-new).
 
 <table>
 <tr>
 <td width="33%" valign="top">
 
-### ⚡ One command
+### One command
 A single script installs the panel (or a node), gets an HTTPS certificate and prints your login. Then `ovira` on the server is your control menu.
 
 </td>
 <td width="33%" valign="top">
 
-### 🌍 Many servers
+### Many servers
 Add nodes in minutes. A client works on all of them, and its device limit counts across every server and every protocol.
 
 </td>
 <td width="33%" valign="top">
 
-### 📱 Clients love it
+### Clients love it
 Each client gets a page with remaining traffic, days left, one-tap import and ready-made setup files, in English and Persian.
 
 </td>
@@ -77,23 +77,46 @@ The installer creates no inbounds; create them in the panel under **Inbounds** a
 
 </details>
 
-## What's new in 2.0
+## What's new
+
+**Ovira 2.8**
 
 | | |
 |---|---|
-| **Xray inbounds** | VLESS, VMess, Trojan and Shadowsocks with Reality, TLS and the common transports. Pick a scenario (direct, behind a CDN, behind a relay) or fill the full settings form, with several connect addresses per inbound and per-client speed and device limits. |
-| **Subscription for proxy apps** | The same subscription link works in Happ, v2rayNG, Hiddify and similar apps, with traffic, expiry and a support button. |
-| **Routing for Xray** | Xray inbounds work with outbounds and routing rules, like the other inbounds. |
-| **Notifications** | A bell in the panel, Telegram notifications for admins and resellers, and signed webhooks for your own bot or shop. |
-| **Templates and bulk actions** | Ready-made plans, template-only selling for resellers, moving clients, setting speed or devices in bulk, and a TXT download of links after bulk creation. |
-| **New reset cycles** | Yearly, every N days, and monthly or yearly by the Persian calendar, with a time zone setting. |
-| **Subscription domains** | Several domains for subscription links, a domain per reseller, and a panel address field. |
-| **Scheduled backups** | To Telegram, S3 or SFTP, with optional encryption and retention. |
-| **Node health** | Uptime bars and charts per node, and `/metrics` for Prometheus. |
-| **Command palette** | Press Ctrl+K to jump to any page, client or node. |
-| **One panel per license** | Every plan runs on one panel at a time. Uninstalling Ovira frees the license for another server. |
+| **New look** | A new design, logo and sign-in page. The menu is grouped, one button creates anything, and phones get a tab bar at the bottom. |
+| **Smoother pages** | Pages move in the direction of the menu, and you see the shape of a page while its data loads. Animations can be switched off. |
+| **Easier forms** | A client, a node or an inbound is created in short steps. A client can be created from the first step. |
+| **Persian first** | New installs start in Persian; installed panels keep their language. English is one click away. |
+| **Xray 26.11.9** | The updated Xray core, and the panel shows which version each server runs. |
 
-Update the panel and its nodes together. The full notes are on the [releases page](https://github.com/Erfan-XRay/Ovira/releases/tag/v2.0.0).
+**Since 2.0**
+
+| | |
+|---|---|
+| **2.7** | The Persian calendar, card-to-card payment in toman, and node updates with step-by-step progress |
+| **2.6** | Hysteria 2 for Xray inbounds, and your own subscription link, UUID and password for a client |
+| **2.5** | Average usage per client and a daily speed limit |
+| **2.3** | Move from Marzban, PasarGuard or 3x-ui, a wallet for resellers, and reports |
+| **2.2** | Support tickets inside the panel |
+| **2.1** | A shop name, logo and support links for each account |
+
+Update the panel and its nodes together. The full list is in the [changelog](https://erfan-xray.github.io/Ovira/reference/changelog).
+
+## See it
+
+These are real screens with sample data. They follow your GitHub theme: the panel has a dark and a light look.
+
+<picture><source media="(prefers-color-scheme: light)" srcset="docs/public/shots/overview-en-light.webp"><img src="docs/public/shots/overview-en-dark.webp" alt="The overview page with live connections, traffic and client status" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: light)" srcset="docs/public/shots/clients-en-light.webp"><img src="docs/public/shots/clients-en-dark.webp" alt="The client list with traffic, status and expiry" width="100%"></picture>
+
+<picture><source media="(prefers-color-scheme: light)" srcset="docs/public/shots/nodes-en-light.webp"><img src="docs/public/shots/nodes-en-dark.webp" alt="The nodes page with servers, their health and their inbounds" width="100%"></picture>
+
+<p align="center"><img src="assets/subscription.webp" alt="A client's subscription page in English and Persian, dark and light" width="100%"></p>
+
+The panel in Persian, right to left:
+
+<picture><source media="(prefers-color-scheme: light)" srcset="docs/public/shots/overview-fa-light.webp"><img src="docs/public/shots/overview-fa-dark.webp" alt="The overview page in Persian, right to left" width="100%"></picture>
 
 ## The `ovira` command
 
@@ -113,14 +136,8 @@ After installing, `ovira` opens a menu on the server, and every entry is also a 
 
 ## What you get
 
-<table>
-<tr>
-<td width="50%" valign="top">
+### Eight inbound types, one client
 
-### 👥 Clients
-Traffic allowance, an end date or a clock that starts at first use, devices at once, speed limits, periodic resets (including Persian calendar cycles), fixed IPs, ready-made **templates** and bulk creation. Put clients in **groups** to decide which inbounds they get.
-
-### 🔐 Eight inbound types, one client
 | Protocol | Apps |
 |---|---|
 | **OpenVPN** (UDP / TCP) | OpenVPN Connect and other OpenVPN apps |
@@ -128,107 +145,108 @@ Traffic allowance, an end date or a clock that starts at first use, devices at o
 | **OpenConnect** | Cisco Secure Client, OpenConnect apps |
 | **IKEv2** | Built into iOS, macOS, Windows, Android 11+, strongSwan |
 | **L2TP/IPsec** | Built into iOS, macOS and Windows |
-| **Xray** (VLESS, VMess, Trojan, Shadowsocks) | Happ, v2rayNG, Hiddify and other proxy apps |
+| **Xray** (VLESS, VMess, Trojan, Shadowsocks, Hysteria 2) | Happ, v2rayNG, Hiddify and other proxy apps |
 | **Telegram proxy** (MTProto) | Telegram itself, with a personal link and QR code |
 | **Smart DNS** | No app: set the node's address as the device's DNS for services that block Iranian addresses |
+
+### Everything else
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Clients
+Traffic allowance, an end date or a clock that starts at first use, devices at once, speed limits, periodic resets (including Persian calendar cycles), fixed IPs, ready-made **templates** and bulk creation. Put clients in **groups** to decide which inbounds they get.
 
 </td>
 <td width="50%" valign="top">
 
-### 🧭 Outbound routing
-Per node, choose which inbounds are routed and where their traffic leaves: directly, through an outbound, or blocked. Ready-made presets such as *Gemini via outbound* and *Iran direct*; DNS and private addresses always stay direct.
-
-### 🛰️ Nodes and relays
-Connect more servers to one panel. Each node has its own traffic multiplier and connect addresses, so relays in front of it become profiles clients can pick. Protocols install on a node from the panel when you attach the first inbound.
-
-### 🪪 Certificates
-The panel's HTTPS certificate and every OpenConnect and IKEv2 certificate on one page, with expiry and automatic renewal.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🔄 Updates that tell you
-A banner appears in the panel when a new version is out; one click installs it. Stable and beta channels, automatic updates, nodes updated together with the panel.
-
-### 🧑‍💼 Panel accounts and resellers
+### Panel accounts and resellers
 Give resellers their own login with a traffic pool, an end date and a client limit, and choose which groups, inbounds and templates they can hand out.
 
 </td>
-<td valign="top">
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-### 🎨 Subscription pages
-Your own name and accent colour, a support button, English and Persian, protocol tabs you can reorder or rename. Remaining traffic, days left, usage chart, one-tap import and setup files.
+### Subscription pages
+Your own name, logo and accent colour, a support button, English and Persian, protocol tabs you can reorder or rename. Remaining traffic, days left, usage chart, one-tap import and setup files.
 
-### 🛡️ Secure by default
-Argon2id passwords, two-factor sign-in, a secret panel path (everything else answers *404*), automatic HTTPS, signed releases, scheduled backups to Telegram, S3 or SFTP, and an API with scoped tokens.
+</td>
+<td width="50%" valign="top">
+
+### Outbound routing
+Per node, choose which inbounds are routed and where their traffic leaves: directly, through an outbound, or blocked. Ready-made presets such as *Gemini via outbound* and *Iran direct*; DNS and private addresses always stay direct.
 
 </td>
 </tr>
 <tr>
-<td valign="top">
+<td width="50%" valign="top">
 
-### 🔔 Notifications
-A bell in the panel, Telegram messages for admins and resellers, and webhooks for your own bot or shop.
+### Nodes and relays
+Connect more servers to one panel. Each node has its own traffic multiplier and connect addresses, so relays in front of it become profiles clients can pick. Protocols install on a node from the panel when you attach the first inbound.
 
 </td>
-<td valign="top">
+<td width="50%" valign="top">
 
-### 📈 Node health
+### Node health
 Uptime bars and charts for every node, Prometheus metrics, and a command palette on Ctrl+K.
 
 </td>
 </tr>
-</table>
-
-## See it
-
-These screenshots are examples of the interface. Client data and branding are illustrative.
-
-<p align="center">
-  <img src="assets/clients.webp" alt="Clients list with traffic, status and expiry" width="100%">
-</p>
-
-<p align="center">
-  <img src="assets/nodes.webp" alt="Nodes with multipliers, relay addresses and servers" width="100%">
-</p>
-
-<p align="center">
-  <img src="assets/subscription.webp" alt="The subscription page" width="100%">
-</p>
-
-<table>
 <tr>
-<td width="50%"><img src="assets/overview-light.webp" alt="Overview in the light theme"></td>
-<td width="50%"><img src="assets/overview-fa.webp" alt="Overview in Persian, right to left"></td>
+<td width="50%" valign="top">
+
+### Updates that tell you
+A banner appears in the panel when a new version is out; one click installs it. Stable and beta channels, automatic updates, nodes updated together with the panel.
+
+</td>
+<td width="50%" valign="top">
+
+### Notifications
+A bell in the panel, Telegram messages for admins and resellers, and webhooks for your own bot or shop.
+
+</td>
 </tr>
 <tr>
-<td align="center"><sub>Light theme (dark is the default)</sub></td>
-<td align="center"><sub>Persian, right to left</sub></td>
+<td width="50%" valign="top">
+
+### Certificates
+The panel's HTTPS certificate and every OpenConnect and IKEv2 certificate on one page, with expiry and automatic renewal.
+
+</td>
+<td width="50%" valign="top">
+
+### Secure by default
+Argon2id passwords, two-factor sign-in, a secret panel path (everything else answers *404*), automatic HTTPS, signed releases, scheduled backups to Telegram, S3 or SFTP, and an API with scoped tokens.
+
+</td>
 </tr>
 </table>
 
 ## How the pieces fit
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"system-ui, sans-serif","primaryColor":"#0f1633","primaryTextColor":"#e9edff","primaryBorderColor":"#7f97ff","lineColor":"#14a89a","clusterBkg":"#162043","clusterBorder":"#435bd0","titleColor":"#e9edff","edgeLabelBackground":"#0f1633","tertiaryTextColor":"#e9edff"}}}%%
 flowchart LR
-    C["👤 Clients<br/>OpenVPN · WireGuard · Cisco · IKEv2 · L2TP · Xray · Telegram · DNS"]
-    P["🖥️ Panel<br/>web UI · clients · licenses"]
+    C["Clients<br/>OpenVPN · WireGuard · Cisco · IKEv2 · L2TP · Xray · Telegram · DNS"]
+    P["Panel<br/>web UI · clients · licenses"]
     subgraph S["Your servers"]
         direction TB
-        N1["🌍 Node"]
-        N2["🌍 Node"]
-        L["⚙️ Panel's own server<br/>(optional)"]
+        N1["Node"]
+        N2["Node"]
+        L["Panel's own server<br/>(optional)"]
     end
-    O["🧭 Outbounds<br/>WARP · NordVPN · VLESS · …"]
-    I(("🌐 Internet"))
+    O["Outbounds<br/>WARP · NordVPN · VLESS · …"]
+    I(("Internet"))
     C -- "subscription link" --> P
     P -- "manages over TLS,<br/>key-pinned API" --> S
     C == "VPN tunnels" ==> S
     S -- "routing rules" --> O
     S -- "direct" --> I
     O --> I
+    classDef live fill:#14c2b2,stroke:#0b7f75,color:#001a17
+    class P live
 ```
 
 The panel never carries your clients' traffic unless you let its own server be a node too. Nodes hold the tunnels and apply the routing rules; the panel holds the clients, limits and licenses.
@@ -252,16 +270,16 @@ Every protocol and outbound routing are on every plan, including Free. These are
 
 | | |
 |---|---|
-| 🚀 [Install the panel](https://erfan-xray.github.io/Ovira/start/install-panel) | Requirements, options, ports, what the script does |
-| 🧭 [Your first client](https://erfan-xray.github.io/Ovira/start/first-client) | Your first client and subscription link |
-| 🔐 [Choosing a protocol](https://erfan-xray.github.io/Ovira/protocols/) | OpenVPN, WireGuard, OpenConnect, IKEv2, L2TP/IPsec, Xray, Telegram proxy, Smart DNS |
-| 🛰️ [Xray inbounds](https://erfan-xray.github.io/Ovira/use/xray-inbounds) | VLESS, VMess, Trojan and Shadowsocks for proxy apps |
-| 🔔 [Notifications and webhooks](https://erfan-xray.github.io/Ovira/use/notifications) | The bell, Telegram messages and webhooks |
-| 🧭 [Outbound routing](https://erfan-xray.github.io/Ovira/use/routing) | Outbounds, WARP, NordVPN, rules and tests |
-| 🌍 [Nodes](https://erfan-xray.github.io/Ovira/use/nodes) | More servers, multipliers, connect addresses |
-| 🪪 [Certificates](https://erfan-xray.github.io/Ovira/use/certificates) | Let's Encrypt for nodes and the panel |
-| 🔌 [API](https://erfan-xray.github.io/Ovira/api/) | Tokens, endpoints and a shop-bot example |
-| 🛠️ [Troubleshooting](https://erfan-xray.github.io/Ovira/reference/troubleshooting) | Common problems and fixes |
+| [Install the panel](https://erfan-xray.github.io/Ovira/start/install-panel) | Requirements, options, ports, what the script does |
+| [Your first client](https://erfan-xray.github.io/Ovira/start/first-client) | Your first client and subscription link |
+| [Choosing a protocol](https://erfan-xray.github.io/Ovira/protocols/) | OpenVPN, WireGuard, OpenConnect, IKEv2, L2TP/IPsec, Xray, Telegram proxy, Smart DNS |
+| [Xray inbounds](https://erfan-xray.github.io/Ovira/use/xray-inbounds) | VLESS, VMess, Trojan, Shadowsocks and Hysteria 2 for proxy apps |
+| [Notifications and webhooks](https://erfan-xray.github.io/Ovira/use/notifications) | The bell, Telegram messages and webhooks |
+| [Outbound routing](https://erfan-xray.github.io/Ovira/use/routing) | Outbounds, WARP, NordVPN, rules and tests |
+| [Nodes](https://erfan-xray.github.io/Ovira/use/nodes) | More servers, multipliers, connect addresses |
+| [Certificates](https://erfan-xray.github.io/Ovira/use/certificates) | Let's Encrypt for nodes and the panel |
+| [API](https://erfan-xray.github.io/Ovira/api/) | Tokens, endpoints and a shop-bot example |
+| [Troubleshooting](https://erfan-xray.github.io/Ovira/reference/troubleshooting) | Common problems and fixes |
 
 Every page is also available [in Persian](https://erfan-xray.github.io/Ovira/fa/).
 

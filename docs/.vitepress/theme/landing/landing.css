@@ -1,36 +1,13 @@
-/* Landing page: shared tokens and pieces. Component details live in each .vue file. */
+/* Landing page: shared pieces. Component details live in each .vue file. */
 
 :root {
-  /* three protocol lines; each passes 4.5:1 on its page background */
-  --o-ovpn: #3d6f00;
-  --o-wg: #006f7d;
-  --o-oc: #9a4d00;
-  --o-ike: #6a3fd0;
-  --o-l2tp: #b0206a;
-  --o-xray: #7a6200;
-  --o-tg: #1b61c9;
-  --o-dns: #4b5a78;
-  --o-bad: #b3261e;
-  --o-warn: #8a5a00;
-  --o-map-bg: rgba(246, 245, 238, 0.6);
-  --o-station: #f6f5ee;
-  --o-station-ink: #0b1713;
-}
-
-.dark {
-  --o-ovpn: #c4f82a;
-  --o-wg: #46d6e6;
-  --o-oc: #ffb454;
-  --o-ike: #b79cff;
-  --o-l2tp: #ff7eb8;
-  --o-xray: #f2d34b;
-  --o-tg: #6fb1ff;
-  --o-dns: #aab8d6;
-  --o-bad: #ff7b72;
-  --o-warn: #ffc15a;
-  --o-map-bg: rgba(10, 17, 18, 0.55);
-  --o-station: #05090a;
-  --o-station-ink: #e9f3ee;
+  /* the lines of the diagrams */
+  --o-ovpn: var(--o-live-text);
+  --o-wg: var(--o-second);
+  --o-oc: var(--o-saffron);
+  --o-warn: var(--o-saffron);
+  --o-station: var(--o-raise);
+  --o-station-ink: var(--vp-c-text-1);
 }
 
 .ov {
@@ -39,88 +16,84 @@
   color: var(--vp-c-text-1);
 }
 
+.VPHome {
+  margin-bottom: 0 !important;
+}
+
 .ov-wrap {
-  max-width: 1152px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
 .ov-section {
-  padding: 88px 0;
-  scroll-margin-top: 72px;
+  position: relative;
+  padding: 104px 0;
+  scroll-margin-top: 48px;
+}
+
+/* a deeper band with tilework, for the two sections that are pictures */
+.ov-section.deep {
+  border-block: 1px solid var(--o-line);
+  background: var(--vp-c-bg-alt);
+}
+
+.ov-section.deep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--o-tile);
+  mask: var(--o-khatam) 50% 0 / 96px, linear-gradient(to bottom, #000, transparent 60%);
+  mask-composite: intersect;
+  pointer-events: none;
 }
 
 @media (max-width: 767px) {
-  .ov-section {
-    padding: 64px 0;
-  }
-}
-
-/* section label: a station marker and its number */
-.ov-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 14px;
-  font-family: var(--vp-font-family-mono);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--vp-c-text-2);
-}
-
-.ov-eyebrow::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  border: 3px solid var(--vp-c-brand-3);
-  border-radius: 50%;
-  background: var(--o-station);
-  box-shadow: 0 0 12px var(--o-glow);
-}
-
-[dir="rtl"] .ov-eyebrow {
-  letter-spacing: 0;
-  font-family: var(--vp-font-family-base);
-  font-size: 14px;
+  .ov-section { padding: 72px 0; }
 }
 
 .ov h2.ov-h2 {
+  max-width: 17em;
   margin: 0;
   padding: 0;
   border: 0;
   font-family: var(--o-display);
-  font-size: clamp(30px, 4.2vw, 46px);
-  font-weight: 650;
-  line-height: 1.1;
+  font-size: clamp(32px, 4.6vw, 56px);
+  font-weight: 750;
+  line-height: 1.08;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 [dir="rtl"] .ov h2.ov-h2 {
-  line-height: 1.4;
-  letter-spacing: 0;
+  font-weight: 850;
+  line-height: 1.45;
 }
 
-.ov h2.ov-h2::before {
-  display: none;
+.ov h3 {
+  font-family: var(--o-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
+
+[dir="rtl"] .ov h3 { font-weight: 780; }
 
 .ov-lede {
-  max-width: 640px;
-  margin: 16px 0 0;
+  max-width: 40em;
+  margin: 18px 0 0;
   color: var(--vp-c-text-2);
   font-size: 17.5px;
   line-height: 1.7;
+  text-wrap: pretty;
 }
 
-[dir="rtl"] .ov-lede {
-  line-height: 2;
-}
+[dir="rtl"] .ov-lede { line-height: 2; }
 
-.ov-head {
-  margin-bottom: 44px;
+.ov-head { position: relative; margin-bottom: 48px; }
+
+@media (max-width: 767px) {
+  .ov-head { margin-bottom: 32px; }
+  .ov-lede { font-size: 16.5px; }
 }
 
 /* buttons */
@@ -129,127 +102,122 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px;
-  padding: 0 22px;
+  min-height: 50px;
+  padding: 0 24px;
   border: 1px solid var(--o-line-strong);
-  border-radius: 14px;
-  background: var(--vp-button-alt-bg);
+  border-radius: 13px;
+  background: var(--o-raise-2);
   color: var(--vp-c-text-1);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 650;
   text-decoration: none;
-  transition: transform 0.4s var(--o-spring), background 0.2s, border-color 0.2s;
+  transition: border-color 0.2s, background 0.2s, transform 0.3s var(--o-out);
 }
 
-.ov-btn:hover {
-  transform: translateY(-3px);
-  border-color: var(--vp-c-brand-3);
-  background: var(--vp-button-alt-hover-bg);
-}
-
-.ov-btn:active {
-  transform: scale(0.97);
-}
+.ov-btn:hover { border-color: var(--o-live); }
+.ov-btn:active { transform: scale(0.98); }
 
 .ov-btn.primary {
   border-color: transparent;
   background: var(--vp-button-brand-bg);
   color: var(--vp-button-brand-text);
-  box-shadow: 0 14px 30px -12px var(--o-glow);
+  box-shadow: 0 14px 30px -14px var(--o-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-.ov-btn.primary:hover {
-  background: var(--vp-button-brand-hover-bg);
-}
-
-.ov a:focus-visible,
-.ov button:focus-visible,
-.ov [tabindex]:focus-visible {
-  outline: 2px solid var(--vp-c-brand-3);
-  outline-offset: 3px;
-  border-radius: 8px;
-}
+.ov-btn.primary:hover { background: var(--vp-button-brand-hover-bg); }
 
 .ov-link {
-  color: var(--vp-c-brand-1);
-  font-weight: 600;
+  color: var(--o-live-text);
+  font-weight: 650;
   text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
   text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
+  text-underline-offset: 6px;
 }
 
-/* a card in the same glass as the feature cards */
+.ov-link:hover { text-decoration-color: currentColor; }
+
 .ov-card {
   border: 1px solid var(--o-line);
-  border-radius: 22px;
-  background: var(--o-glass);
-  box-shadow: inset 0 1px 0 var(--o-edge), 0 24px 50px -34px var(--o-shadow);
+  border-radius: 20px;
+  background: var(--o-raise);
+  box-shadow: inset 0 1px 0 var(--o-edge);
 }
 
-/* the three lines as inline dots */
-.ov-dot {
-  display: inline-block;
+.ov-mono { font-family: var(--vp-font-family-mono); }
+
+/* choices in a row */
+.ov-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--o-line-strong);
+  border-radius: 12px;
+  background: var(--o-raise);
+  color: var(--vp-c-text-2);
+  font-size: 15.5px;
+  font-weight: 650;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.ov-tab::before {
+  content: "";
+  flex: none;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
-  background: currentColor;
+  background: var(--o-line-strong);
+  clip-path: var(--o-star);
+  transition: background 0.2s, rotate 0.6s var(--o-spring);
 }
-.c-ovpn { color: var(--o-ovpn); }
-.c-wg { color: var(--o-wg); }
-.c-oc { color: var(--o-oc); }
-.c-ike { color: var(--o-ike); }
-.c-l2tp { color: var(--o-l2tp); }
-.c-xray { color: var(--o-xray); }
-.c-tg { color: var(--o-tg); }
-.c-dns { color: var(--o-dns); }
 
-.ov-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
+.ov-tab:hover { color: var(--vp-c-text-1); }
+
+.ov-tab.on {
+  border-color: var(--o-live);
+  background: color-mix(in srgb, var(--o-live) 12%, var(--o-raise));
+  color: var(--vp-c-text-1);
+}
+
+.ov-tab.on::before { background: var(--o-live); rotate: 45deg; }
+
+/* lists of facts */
+.ov-facts {
+  display: grid;
+  gap: 16px;
+  margin: 0;
   padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
+  list-style: none;
 }
 
-.ov-mono {
-  font-family: var(--vp-font-family-mono);
+.ov-facts li {
+  position: relative;
+  margin: 0;
+  padding-inline-start: 28px;
+  font-size: 16.5px;
+  line-height: 1.7;
 }
 
-/* reveal on scroll; armed only once the script runs, so the page reads without it */
-.ov.armed [data-reveal]:not(.is-in) {
-  opacity: 0;
-  transform: translateY(34px) scale(0.985);
-  filter: blur(8px);
+[dir="rtl"] .ov-facts li { line-height: 2; }
+
+.ov-facts li::before {
+  content: "";
+  position: absolute;
+  top: calc(0.5lh - 6px);
+  inset-inline-start: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--o-live);
+  clip-path: var(--o-star);
 }
 
-.ov [data-reveal] {
-  transition: opacity 1s var(--o-out), transform 1s var(--o-out), filter 1s var(--o-out);
-  transition-delay: var(--rd, 0s);
-}
-
-/* cards tip forward as they arrive */
-.ov.armed [data-tilt]:not(.is-in) {
-  transform: perspective(900px) translateY(46px) rotateX(-14deg);
-}
-
-/* the station dot of a section label lights up as the section arrives */
-.ov.armed .is-in .ov-eyebrow::before,
-.ov.armed .ov-eyebrow.is-in::before {
-  animation: station 1.2s var(--o-out) 0.2s backwards;
-}
-@keyframes station {
-  from { transform: scale(0.2); box-shadow: 0 0 0 0 var(--o-glow); }
-  60% { transform: scale(1.25); box-shadow: 0 0 0 10px transparent; }
-}
+/* Sections rise a little the first time they are seen. Text is never hidden. */
+.ov.armed [data-reveal]:not(.is-in) { transform: translateY(28px); }
+.ov [data-reveal] { transition: transform 0.9s var(--o-out); }
 
 @media (prefers-reduced-motion: reduce) {
-  .ov.armed [data-reveal]:not(.is-in) {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
+  .ov.armed [data-reveal]:not(.is-in) { transform: none; }
 }

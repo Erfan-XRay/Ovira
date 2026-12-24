@@ -1,7 +1,25 @@
 import { defineConfig } from "vitepress";
+import type { Plugin } from "postcss";
+import postcssRTLCSS from "postcss-rtlcss";
 
 type Item = { text: string; link: string };
-type Group = { text: string; items: Item[] };
+type Group = { text: string; collapsed: boolean; items: Item[] };
+
+// Mirrors the default theme for Persian: sidebar on the right, outline on the
+// left. Our own styles use logical properties and are left alone.
+const mirror = postcssRTLCSS({ ltrPrefix: ':where([dir="ltr"])', rtlPrefix: ':where([dir="rtl"])' }) as Plugin;
+const mirrorTheme: Plugin = {
+  postcssPlugin: "mirror-vitepress-theme",
+  Once(root, helpers) {
+    if (/vitepress[\\/]dist/.test(root.source?.input.file ?? "")) return (mirror.Once as NonNullable<Plugin["Once"]>)(root, helpers);
+  },
+};
+
+// A Persian browser that opens the bare site lands on the Persian home page.
+// Links between the two languages are never overridden.
+const persianFirst = `(function(){try{var p=location.pathname;if(p!=="/Ovira/"&&p!=="/Ovira/index.html")return;
+if(document.referrer&&new URL(document.referrer).origin===location.origin)return;
+if(/^fa\\b/i.test(navigator.language||""))location.replace("/Ovira/fa/"+location.hash)}catch(e){}})()`;
 
 // One sidebar for every section, so the reader can move between them.
 function sections(prefix: string, t: Record<string, string>): Group[] {
@@ -9,6 +27,7 @@ function sections(prefix: string, t: Record<string, string>): Group[] {
   return [
     {
       text: t.start,
+      collapsed: true,
       items: [
         { text: t.getStarted, link: p("start/") },
         { text: t.installPanel, link: p("start/install-panel") },
@@ -24,6 +43,7 @@ function sections(prefix: string, t: Record<string, string>): Group[] {
     },
     {
       text: t.use,
+      collapsed: true,
       items: [
         { text: t.usingPanel, link: p("use/") },
         { text: t.overview, link: p("use/dashboard") },
@@ -49,6 +69,7 @@ function sections(prefix: string, t: Record<string, string>): Group[] {
     },
     {
       text: t.protocols,
+      collapsed: true,
       items: [
         { text: t.choosing, link: p("protocols/") },
         { text: "OpenVPN", link: p("protocols/openvpn") },
@@ -62,6 +83,7 @@ function sections(prefix: string, t: Record<string, string>): Group[] {
     },
     {
       text: t.how,
+      collapsed: true,
       items: [
         { text: t.fits, link: p("how/") },
         { text: t.connection, link: p("how/connection") },
@@ -72,6 +94,7 @@ function sections(prefix: string, t: Record<string, string>): Group[] {
     },
     {
       text: t.api,
+      collapsed: true,
       items: [
         { text: t.apiOverview, link: p("api/") },
         { text: t.apiQuickstart, link: p("api/quickstart") },
@@ -94,6 +117,7 @@ function sections(prefix: string, t: Record<string, string>): Group[] {
     },
     {
       text: t.reference,
+      collapsed: true,
       items: [
         { text: t.cli, link: p("reference/cli") },
         { text: t.files, link: p("reference/files-and-ports") },
@@ -158,21 +182,65 @@ export default defineConfig({
   appearance: "dark",
   cleanUrls: true,
   lastUpdated: true,
+  markdown: {
+    // Tables scroll inside a frame of their own; steps that start later than 1
+    // hand their number to the counter in style.css. A
+    // "::: warning" without a title gets an English one from VitePress.
+    config(md) {
+      const titles: Record<string, string> = { tip: "نکته", info: "توضیح", warning: "هشدار", danger: "خطر", details: "جزئیات" };
+      md.renderer.rules.table_open = () => '<div class="table" tabindex="0"><table>';
+      md.renderer.rules.table_close = () => "</table></div>";
+      md.core.ruler.push("step-start", (state) => {
+        for (const token of state.tokens) {
+          const start = token.type === "ordered_list_open" && Number(token.attrGet("start"));
+          if (start) token.attrSet("style", `--from: ${start - 1}`);
+        }
+      });
+      md.core.ruler.push("persian-containers", (state) => {
+        if (!state.env.relativePath?.startsWith("fa/")) return;
+        for (const token of state.tokens) {
+          const kind = token.type.match(/^container_(\w+)_open$/)?.[1];
+          if (kind && titles[kind] && token.info.trim() === kind) token.info = ` ${kind} ${titles[kind]}`;
+        }
+      });
+    },
+  },
   head: [
     [
       "link",
       {
         rel: "icon",
         type: "image/svg+xml",
-        href: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c4f82a'/%3E%3Ccircle cx='16' cy='16' r='8.4' fill='none' stroke='%230b1300' stroke-width='2.6'/%3E%3Cpath d='M11.9 13.4 16 19.2l4.1-5.8' fill='none' stroke='%230b1300' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+        href: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232ee6d2'/%3E%3Cg transform='translate(4 4) scale(.24)' fill='none' stroke='%23001f1c' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='50' cy='57' r='33'/%3E%3Cpath d='M24.07 17.9 37.36 42.55' stroke='%232ee6d2' stroke-width='18' stroke-linecap='butt'/%3E%3Cpath d='M19 8.5 50 66 81 8.5'/%3E%3Cpath d='M55.6 24.48A33 33 0 0 1 79.07 41.39' stroke='%232ee6d2' stroke-width='18' stroke-linecap='butt'/%3E%3Cpath d='M55.6 24.48A33 33 0 0 1 79.07 41.39' stroke-linecap='butt'/%3E%3C/g%3E%3C/svg%3E",
       },
     ],
+    ["meta", { name: "theme-color", content: "#080d22" }],
+    ["script", {}, persianFirst],
   ],
+  vite: { css: { postcss: { plugins: [mirrorTheme] } } },
   themeConfig: {
-    logo: { src: "/logo.svg", alt: "" },
-    siteTitle: "Ovira",
+    // The name and the mark come from theme/components/Brand.vue.
+    siteTitle: false,
     socialLinks: [{ icon: "github", link: "https://github.com/Erfan-XRay/Ovira" }],
-    search: { provider: "local" },
+    search: {
+      provider: "local",
+      options: {
+        locales: {
+          fa: {
+            translations: {
+              button: { buttonText: "جستجو", buttonAriaLabel: "جستجو در مستندات" },
+              modal: {
+                displayDetails: "نمایش جزئیات",
+                resetButtonTitle: "پاک کردن",
+                backButtonTitle: "بستن جستجو",
+                noResultsText: "نتیجه‌ای پیدا نشد برای",
+                footer: { selectText: "باز کردن", navigateText: "جابه‌جایی", closeText: "بستن", selectKeyAriaLabel: "Enter", navigateUpKeyAriaLabel: "بالا", navigateDownKeyAriaLabel: "پایین", closeKeyAriaLabel: "Esc" },
+              },
+            },
+          },
+        },
+      },
+    },
   },
   locales: {
     root: {
@@ -188,7 +256,7 @@ export default defineConfig({
           { text: "Releases", link: "https://github.com/Erfan-XRay/Ovira/releases" },
         ],
         sidebar: sidebarFor("", enGuide),
-        footer: { message: "Proprietary software · documentation free to share", copyright: "© 2026 Ovira" },
+        notFound: { title: "Page not found", quote: "It moved, or it never existed. Try the search, or start from the home page.", linkText: "Go home", linkLabel: "Go home" },
       },
     },
     fa: {
@@ -209,11 +277,14 @@ export default defineConfig({
         sidebar: sidebarFor("/fa", faGuide),
         outline: { label: "در این صفحه" },
         docFooter: { prev: "قبلی", next: "بعدی" },
-        lastUpdated: { text: "آخرین به‌روزرسانی" },
+        lastUpdated: { text: "آخرین به‌روزرسانی", formatOptions: { dateStyle: "long", forceLocale: true } },
         returnToTopLabel: "بازگشت به بالا",
         sidebarMenuLabel: "فهرست",
         darkModeSwitchLabel: "حالت تیره",
-        footer: { message: "نرم‌افزار انحصاری · مستندات آزاد برای اشتراک", copyright: "© ۲۰۲۶ اویرا" },
+        darkModeSwitchTitle: "رفتن به حالت تیره",
+        lightModeSwitchTitle: "رفتن به حالت روشن",
+        langMenuLabel: "تغییر زبان",
+        notFound: { title: "صفحه پیدا نشد", quote: "این صفحه جابه‌جا شده یا دیگر وجود ندارد. از جستجو کمک بگیرید یا به خانه برگردید.", linkText: "بازگشت به خانه", linkLabel: "بازگشت به خانه" },
       },
     },
   },

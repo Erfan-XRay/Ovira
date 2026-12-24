@@ -46,18 +46,18 @@ const qr = Array.from({ length: 21 * 21 }, (_, i) => {
 </script>
 
 <template>
-  <section :id="s.id" class="ov-section page">
+  <section :id="s.id" class="ov-section page deep">
     <div class="ov-wrap">
-      <header class="ov-head" data-reveal>
-        <p class="ov-eyebrow">{{ s.n }}</p>
-        <h2 class="ov-h2">{{ s.title }}</h2>
-        <p class="ov-lede">{{ s.lede }}</p>
-      </header>
-
       <div class="grid">
-        <ul class="facts" data-reveal>
-          <li v-for="x in s.facts" :key="x">{{ x }}</li>
-        </ul>
+        <div>
+          <header class="ov-head" data-reveal>
+            <h2 class="ov-h2">{{ s.title }}</h2>
+            <p class="ov-lede">{{ s.lede }}</p>
+          </header>
+          <ul class="facts ov-facts" data-reveal>
+            <li v-for="x in s.facts" :key="x">{{ x }}</li>
+          </ul>
+        </div>
 
         <div class="stage" data-reveal>
           <div class="phone" role="group" :aria-label="p.example">
@@ -156,45 +156,20 @@ const qr = Array.from({ length: 21 * 21 }, (_, i) => {
 .grid {
   display: grid;
   gap: 40px;
-  align-items: center;
+  align-items: start;
 }
 @media (min-width: 900px) {
   .grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
     gap: 72px;
   }
 }
 
-.facts {
-  display: grid;
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.facts li {
-  position: relative;
-  padding-inline-start: 28px;
-  font-size: 17px;
-  line-height: 1.7;
-}
-[dir="rtl"] .facts li { line-height: 2; }
-.facts li::before {
-  content: "";
-  position: absolute;
-  top: 0.62em;
-  inset-inline-start: 0;
-  width: 12px;
-  height: 12px;
-  border: 3px solid var(--vp-c-brand-3);
-  border-radius: 50%;
-  background: var(--o-station);
-}
 
 .stage {
   justify-self: center;
   width: 100%;
-  max-width: 340px;
+  max-width: 372px;
 }
 
 /* Aurora, as the customer page draws it: soft colour glow, frosted cards */
@@ -245,6 +220,7 @@ const qr = Array.from({ length: 21 * 21 }, (_, i) => {
 .inner {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   padding: 26px 18px 20px;
 }
@@ -341,4 +317,5 @@ const qr = Array.from({ length: 21 * 21 }, (_, i) => {
 .live span { margin-inline-start: auto; color: var(--pg-dim); font-weight: 500; }
 
 .cap { margin: 12px 0 0; font-size: 13px; text-align: center; color: var(--vp-c-text-2); }
+@media (max-width: 359px) { .figs { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -78,7 +78,6 @@ const gb = (v: number) => `${fmt(v)} ${l.value.gb}`;
   <section :id="l.id" class="ov-section life">
     <div class="ov-wrap">
       <header class="ov-head" data-reveal>
-        <p class="ov-eyebrow">{{ l.n }}</p>
         <h2 class="ov-h2">{{ l.title }}</h2>
         <p class="ov-lede">{{ l.lede }}</p>
       </header>
@@ -184,15 +183,15 @@ const gb = (v: number) => `${fmt(v)} ${l.value.gb}`;
   position: absolute;
   top: 18px;
   inset-inline: 0;
-  height: 8px;
-  border-radius: 4px;
+  height: 6px;
+  margin-top: 1px;
+  border-radius: 3px;
 }
 .base {
   background: var(--o-line-strong);
 }
 .fill {
   background: var(--vp-c-brand-3);
-  box-shadow: 0 0 14px var(--o-glow);
   transform-origin: left center;
   transition: transform 0.45s var(--o-out);
 }
@@ -202,21 +201,24 @@ const gb = (v: number) => `${fmt(v)} ${l.value.gb}`;
 
 .pt {
   position: absolute;
-  top: 12px;
-  width: 20px;
-  height: 20px;
-  margin-inline-start: -10px;
-  border: 4px solid var(--o-station-ink);
-  border-radius: 50%;
-  background: var(--o-station);
+  top: 11px;
+  width: 22px;
+  height: 22px;
+  margin-inline-start: -11px;
   cursor: pointer;
 }
-.pt.done {
-  border-color: var(--vp-c-brand-3);
+.pt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--vp-c-text-3);
+  clip-path: var(--o-star);
+  transition: background 0.3s;
 }
+.pt.done::before { background: var(--o-live); }
 .pt b {
   position: absolute;
-  top: -26px;
+  top: -32px;
   inset-inline-start: 50%;
   translate: -50% 0;
   font-family: var(--vp-font-family-mono);
@@ -244,16 +246,21 @@ const gb = (v: number) => `${fmt(v)} ${l.value.gb}`;
 
 .thumb {
   position: absolute;
-  top: 9px;
-  inset-inline-start: -13px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--vp-c-brand-3);
-  border: 4px solid var(--o-station);
-  box-shadow: 0 0 0 2px var(--vp-c-brand-3), 0 6px 18px var(--o-glow);
+  top: 0;
+  inset-inline-start: -22px;
+  width: 44px;
+  height: 44px;
+  background: var(--o-live);
+  clip-path: var(--o-star);
   transition: transform 0.45s var(--o-spring);
   pointer-events: none;
+}
+.thumb::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: var(--o-raise);
 }
 .thumb.drag {
   transition: none;
@@ -271,14 +278,7 @@ const gb = (v: number) => `${fmt(v)} ${l.value.gb}`;
   }
 }
 
-.step {
-  margin: 0 0 6px;
-  font-family: var(--vp-font-family-mono);
-  font-size: 12.5px;
-  letter-spacing: 0.1em;
-  color: var(--vp-c-text-2);
-}
-[dir="rtl"] .step { font-family: var(--vp-font-family-base); letter-spacing: 0; font-size: 14px; }
+.step { margin: 0 0 6px; font-size: 14.5px; font-weight: 600; color: var(--o-live-text); }
 h3 {
   margin: 0;
   font-family: var(--o-display);
@@ -305,7 +305,7 @@ h3 {
   height: 44px;
   border: 1px solid var(--o-line-strong);
   border-radius: 12px;
-  background: var(--vp-c-bg-soft);
+  background: var(--o-raise-2);
   color: var(--vp-c-text-1);
   cursor: pointer;
 }
@@ -318,17 +318,9 @@ h3 {
   padding: 18px 20px;
   border: 1px solid var(--o-line);
   border-radius: 16px;
-  background: var(--vp-c-bg-soft);
+  background: var(--o-raise-2);
 }
-.sh {
-  margin: 0 0 10px;
-  font-family: var(--vp-font-family-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--vp-c-text-2);
-}
-[dir="rtl"] .sh { font-family: var(--vp-font-family-base); letter-spacing: 0; font-size: 13px; }
+.sh { margin: 0 0 10px; font-size: 14.5px; font-weight: 700; }
 .chip {
   display: inline-block;
   margin: 0 0 14px;

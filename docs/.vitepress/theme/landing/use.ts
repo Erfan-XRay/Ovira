@@ -2,6 +2,9 @@ import { computed, onMounted, onUnmounted, ref, type Ref } from "vue";
 import { useData } from "vitepress";
 import { EN, FA, type Copy } from "./copy";
 
+/** The way in that the visitor picked, on the hero knot or in the list. */
+export const way = ref(0);
+
 /** Language, copy and path prefix for the current page. */
 export function useCopy() {
   const { lang } = useData();
@@ -62,7 +65,8 @@ export function tabKeys(e: KeyboardEvent, count: number, current: number, set: (
 export const mx = (x: number, w: number, flip: boolean) => (flip ? w - x : x);
 
 /** A path through points with rounded corners (all corners are 45 or 90 degrees). */
-export function roundedPath(pts: [number, number][], r = 22): string {
+export function roundedPath(points: [number, number][], r = 22): string {
+  const pts = points.filter(([x, y], i) => !i || x !== points[i - 1][0] || y !== points[i - 1][1]);
   if (pts.length < 2) return "";
   let d = `M${pts[0][0]} ${pts[0][1]}`;
   for (let i = 1; i < pts.length - 1; i++) {
