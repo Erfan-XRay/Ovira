@@ -14,7 +14,7 @@
 
 **Ovira** is a self-hosted VPN panel for Linux servers: one binary with the web UI built in. Create clients with traffic and time limits, hand each one a single subscription link, and run **OpenVPN, WireGuard / AmneziaWG, OpenConnect, IKEv2, L2TP/IPsec, Xray (VLESS, VMess, Trojan, Shadowsocks, Hysteria 2), a Telegram proxy and Smart DNS** on the panel's own server and on as many nodes as your plan allows. Send traffic out through other servers with **outbound routing**. No Docker, no database to set up, no config files to edit.
 
-> **Ovira 2.8 is out**, with a new look for the whole panel, easier forms, Persian as the first language and Xray 26.11.9. See [what's new](#whats-new).
+> **Ovira 2.9 is out**, with a half tunnel for Xray: uploads go through your tunnel and downloads come straight from the exit server. See [what's new](#whats-new).
 
 <table>
 <tr>
@@ -79,20 +79,19 @@ The installer creates no inbounds; create them in the panel under **Inbounds** a
 
 ## What's new
 
-**Ovira 2.8**
+**Ovira 2.9**
 
 | | |
 |---|---|
-| **New look** | A new design, logo and sign-in page. The menu is grouped, one button creates anything, and phones get a tab bar at the bottom. |
-| **Smoother pages** | Pages move in the direction of the menu, and you see the shape of a page while its data loads. Animations can be switched off. |
-| **Easier forms** | A client, a node or an inbound is created in short steps. A client can be created from the first step. |
-| **Persian first** | New installs start in Persian; installed panels keep their language. English is one click away. |
-| **Xray 26.11.9** | The updated Xray core, and the panel shows which version each server runs. |
+| **Half tunnel** | Uploads go through your tunnel and downloads come straight from the exit server. For VLESS and Trojan over XHTTP, with a ready scenario. |
+| **IKEv2 and L2TP behind a tunnel** | Both pass traffic when the tunnel ends on the same server. |
+| **Payment times** | The License page shows how long each payment method takes to approve. |
 
 **Since 2.0**
 
 | | |
 |---|---|
+| **2.8** | A new look for the whole panel, short steps for creating things, Persian first and Xray 26.11.9 |
 | **2.7** | The Persian calendar, card-to-card payment in toman, and node updates with step-by-step progress |
 | **2.6** | Hysteria 2 for Xray inbounds, and your own subscription link, UUID and password for a client |
 | **2.5** | Average usage per client and a daily speed limit |

@@ -2,6 +2,10 @@
 
 What changed in each minor release, newest first. Patch releases are folded into the minor release they belong to. The full notes are on the [GitHub releases page](https://github.com/Erfan-XRay/Ovira/releases). Update from the panel or with `ovira update`; see [Update the panel and nodes](/start/update).
 
+## 2.9
+
+December 31, 2026. **Half tunnel** for [Xray inbounds](/use/xray-inbounds#half-tunnel): uploads go through your tunnel and downloads come straight from the exit server, so the tunnel carries much less traffic. IKEv2 and L2TP pass traffic behind a tunnel that ends on the same server. The **License** page shows how long each payment method takes to approve. Editing a server's address in an inbound that runs on several servers keeps the address's other settings. Update the panel and its nodes together.
+
 ## 2.8
 
 December 24, 2026. **A new look** for the whole panel: a new design, logo and sign-in page, a grouped menu, one button to create anything and a tab bar on phones. Pages move in the direction of the menu and show their shape while data loads. Creating a client, a node or an inbound takes a few short steps. New installs start in Persian; installed panels keep their language. **Xray 26.11.9**, with the version of each server shown in the panel; after a new Xray is installed on a node, its inbounds move to it right away. Update the panel and its nodes together.

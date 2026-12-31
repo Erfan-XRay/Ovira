@@ -69,6 +69,7 @@ export const EN = {
     more: "Changelog",
     notes: "Release notes",
     items: [
+      { v: "2.9", title: "Half tunnel", text: "Uploads go through your tunnel and downloads come straight from the exit server, for Xray inbounds over XHTTP." },
       { v: "2.8", title: "A new look", text: "A new design with a grouped menu, short steps for creating things and a tab bar on phones. Xray is updated to 26.11.9." },
       { v: "2.7", title: "The Persian calendar", text: "The panel and the subscription page can show and pick Jalali dates." },
       { v: "2.6", title: "Hysteria 2", text: "A new protocol for Xray inbounds, with port hopping, optional obfuscation and a speed limit per client." },
@@ -418,6 +419,7 @@ export const FA: Copy = {
     more: "تاریخچهٔ تغییرات",
     notes: "یادداشت انتشار",
     items: [
+      { v: "2.9", title: "نیم‌تانل", text: "آپلود از تانل شما می‌رود و دانلود مستقیم از سرور خارج می‌آید؛ برای اینباندهای Xray روی XHTTP." },
       { v: "2.8", title: "ظاهر تازه", text: "طراحی تازه با منوی دسته‌بندی‌شده، فرم‌های چندقدمی کوتاه و نوار پایین روی گوشی. Xray هم به 26.11.9 رسید." },
       { v: "2.7", title: "تقویم شمسی", text: "پنل و صفحهٔ اشتراک می‌توانند تاریخ‌ها را شمسی نشان بدهند و انتخاب کنند." },
       { v: "2.6", title: "Hysteria 2", text: "پروتکل تازه برای اینباندهای Xray، با پرش پورت، مبهم‌سازی اختیاری و محدودیت سرعت برای هر کاربر." },
